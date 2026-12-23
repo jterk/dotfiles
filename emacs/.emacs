@@ -209,11 +209,13 @@
 ;; https://github.com/cpoile/claudemacs - recently updated
 (use-package claude-code-ide
   :vc (:url "https://github.com/manzaltu/claude-code-ide.el" :rev :newest)
-  :after 'ghostel
   :bind ("C-c C-'" . claude-code-ide-menu)
   :config
   (setq claude-code-ide-window-width 110)
   (setq claude-code-ide-terminal-backend 'ghostel)
+  ;; A hook would be better but the package doesn't support any. See
+  ;; https://github.com/manzaltu/claude-code-ide.el/issues/203
+  (advice-add 'claude-code-ide--start-session :after #'jterk/hide-trailing-whitespace-hook)
   (claude-code-ide-emacs-tools-setup))
 
 ;; restclient
@@ -380,6 +382,10 @@
 ;; Show trailing whitespace
 (setq-default show-trailing-whitespace 't)
 
+(defun jterk/hide-trailing-whitespace-hook ()
+  "Hook to hide trailing whitespace"
+  (setq show-trailing-whitespace nil))
+
 ;; Tabs -> 2 spaces
 (setq c-basic-offset 2)
 (setq css-indent-offset 2)
@@ -417,10 +423,6 @@
 (server-start)
 
 ;;; Shells
-(defun jterk/hide-trailing-whitespace-hook ()
-  "Hook to hide trailing whitespace"
-  (setq show-trailing-whitespace nil))
-
 (use-package vterm
   :unless (eq system-type 'windows-nt)
   :ensure t
