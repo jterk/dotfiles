@@ -185,17 +185,6 @@
 (use-package chatgpt-shell
   :ensure t)
 
-;; aidermacs
-;;
-;; experimenting with local LLM
-(use-package aidermacs
-  :ensure t
-  :bind (("C-c a" . aidermacs-transient-menu))
-  :config
-  (setenv "OLLAMA_API_BASE" "http://ohgodsobig:11434")
-  (setq aidermacs-default-model "ollama_chat/qwen3:8b")
-  (setq aidermacs-backend 'vterm))
-
 (use-package ghostel
   :ensure t)
 
